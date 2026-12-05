@@ -10,11 +10,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'TontiGo',
-        short_name: 'TontiGo',
-        description: 'La Tontine Numérique Intelligente',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        name: 'TontineChain',
+        short_name: 'TontineChain',
+        description: 'Tontines sécurisées par blockchain au Bénin',
+        theme_color: '#F5A623',
+        background_color: '#F5F2EB',
         display: 'standalone',
         icons: [
           {
@@ -31,4 +31,7 @@ export default defineConfig({
       }
     })
   ],
+  server: {
+    port: 5173,
+  },
 });
