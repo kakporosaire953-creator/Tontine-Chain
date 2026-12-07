@@ -1,5 +1,4 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
@@ -8,7 +7,7 @@ import MesTontinesPage from './pages/MesTontinesPage';
 import CreateTontinePage from './pages/CreateTontinePage';
 import JoinTontinePage from './pages/JoinTontinePage';
 import PaiementPage from './pages/PaiementPage';
-import MessagPage from './pages/MessagPage';
+import MessageriePage from './pages/MessageriePage';
 import AssistantYaoPage from './pages/AssistantYaoPage';
 import ProfilPage from './pages/ProfilPage';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -67,7 +66,7 @@ function App() {
         path="/messagerie"
         element={
           <ProtectedRoute>
-            <MessagPage />
+            <MessageriePage />
           </ProtectedRoute>
         }
       />

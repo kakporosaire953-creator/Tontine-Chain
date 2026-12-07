@@ -1,6 +1,6 @@
 import DashboardLayout from '../components/DashboardLayout';
 
-const MessagPage: React.FC = () => {
+const MessageriePage: React.FC = () => {
   return (
     <DashboardLayout>
       <div className="page-header">
@@ -18,4 +18,4 @@ const MessagPage: React.FC = () => {
   );
 };
 
-export default MessagPage;
+export default MessageriePage;

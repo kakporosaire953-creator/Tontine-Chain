@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from 'axios';
+import axios from 'axios';
 
 const API_BASE_URL =
   import.meta?.env?.VITE_API_BASE_URL ||
@@ -33,26 +33,6 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-function toFormUrlEncoded(data: Record<string, any>): URLSearchParams {
-  const params = new URLSearchParams();
-  Object.entries(data || {}).forEach(([key, value]) => {
-    if (value === undefined || value === null) return;
-    params.append(key, String(value));
-  });
-  return params;
-}
-
-function postForm(path: string, data: Record<string, any>, config?: any) {
-  return api.post(path, toFormUrlEncoded(data), {
-    ...(config || {}),
-    headers: {
-      ...(config?.headers || {}),
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'Accept': 'application/json',
-    },
-  });
-}
 
 // --- Auth ---
 export const requestOtp = (data: { phone: string }) => api.post('/auth/request-otp', data);
