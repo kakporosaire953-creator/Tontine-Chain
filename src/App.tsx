@@ -11,7 +11,6 @@ import MessageriePage from './pages/MessageriePage';
 import AssistantYaoPage from './pages/AssistantYaoPage';
 import ProfilPage from './pages/ProfilPage';
 import ProtectedRoute from './components/ProtectedRoute';
-import './App.css';
 
 function App() {
   return (

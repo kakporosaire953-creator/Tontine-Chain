@@ -287,12 +287,9 @@
   transition: transform 0.1s ease-out;
 }
 
-/* Smooth Transitions */
-* {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: var(--transition-fast);
-  transition-timing-function: ease-out;
-}
+/* Smooth Transitions
+   (règle universelle supprimée : elle imposait une transition de
+   couleur sur chaque élément du site et provoquait des flashs) */
 
 /* Disable animations for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
