@@ -24,7 +24,7 @@ const HomePage: React.FC = () => {
       });
     }, observerOptions);
 
-    document.querySelectorAll('.scroll-reveal').forEach((el) => {
+    document.querySelectorAll('.scroll-reveal, .slide-up').forEach((el) => {
       observer.observe(el);
     });
 

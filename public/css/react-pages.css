@@ -1,0 +1,332 @@
+/* ============================================================
+   REACT-PAGES.CSS — Styles manquants des pages React (migration)
+   Thème clair « Calcaire » cohérent avec base.css / style.css.
+   Chargé EN DERNIER pour servir de filet de sécurité.
+   ============================================================ */
+
+/* ---------- Landing : portée explicite du thème clair ---------- */
+.home-page {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+}
+
+/* ---------- Révélations au scroll ----------
+   L'observateur de HomePage ajoute la classe « visible » ;
+   le CSS legacy attendait « revealed » pour .scroll-reveal :
+   les sections restaient à opacity: 0 (textes invisibles).
+   On accepte les deux classes. */
+.scroll-reveal.visible,
+.scroll-reveal.revealed,
+.slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Dashboard : grille de statistiques ---------- */
+.dashboard-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-section {
+  margin-bottom: 40px;
+}
+
+.section-header-dashboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header-dashboard h2 {
+  font-size: 24px;
+  color: var(--gray-dark);
+  margin: 0;
+}
+
+.stats-grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.stat-card-dashboard {
+  background: var(--card-bg-solid);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card-dashboard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.stat-card-blue .stat-card-icon {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.stat-card-gold .stat-card-icon {
+  background: var(--gold-light);
+  color: var(--gold-dark);
+}
+
+.stat-card-red .stat-card-icon {
+  background: #fdecec;
+  color: #c0392b;
+}
+
+.stat-card-green .stat-card-icon {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.stat-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-card-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gray-dark);
+  line-height: 1.2;
+}
+
+.stat-card-label {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* Variante violette (Assistant YAO) des actions rapides */
+.quick-action-purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+/* ---------- États de chargement ---------- */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 0;
+  color: var(--gray);
+}
+
+/* ---------- Auth : alertes, boutons lien, OTP ---------- */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: #fdecec;
+  color: #c0392b;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--green-dark);
+  font-weight: 600;
+  width: 100%;
+  padding: 12px 16px;
+}
+
+.btn-link:hover {
+  color: var(--green);
+}
+
+.otp-input-container {
+  width: 100%;
+}
+
+.otp-input-container .form-input {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 24px;
+  letter-spacing: 8px;
+  font-weight: 700;
+}
+
+/* ---------- Formulaires (créer / rejoindre) ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Profil ---------- */
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.profile-avatar-large {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+.profile-details h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: var(--gray-dark);
+}
+
+.profile-details p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: var(--gray);
+}
+
+/* ---------- Assistant YAO : chat ---------- */
+.chat-container {
+  background: var(--card-bg-solid);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 65vh;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-message {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 80%;
+}
+
+.chat-message-user {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+.chat-message-bot {
+  align-self: flex-start;
+}
+
+.chat-message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.chat-message-user .chat-message-avatar {
+  background: var(--gold-light);
+  color: var(--gold-dark);
+}
+
+.chat-message-bubble {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--color-gray-lighter);
+  color: var(--text-main);
+}
+
+.chat-message-user .chat-message-bubble {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.chat-input-form {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--card-bg-solid);
+}
+
+.chat-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.chat-input:focus {
+  border-color: var(--green);
+}
+
+/* ---------- Mise en page responsive des nouvelles grilles ---------- */
+@media (max-width: 1024px) {
+  .stats-grid-dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-grid-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .chat-message {
+    max-width: 100%;
+  }
+}
