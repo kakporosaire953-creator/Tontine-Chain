@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, ArrowLeft, Medal, Star, TrendingUp, ShieldCheck, Loader2 } from 'lucide-react';
+import { Trophy, ArrowLeft, Medal, ShieldCheck, Loader2 } from 'lucide-react';
 import { getLeaderboard } from '../services/api';
 import AudioButton from './AudioButton';
 
@@ -9,25 +9,24 @@ const Leaderboard = ({ onBack }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const fetchLeaderboard = async () => {
+      try {
+        const res = await getLeaderboard();
+        setPlayers(res.data.map((p, i) => ({
+          id: p.id,
+          name: p.full_name || p.name,
+          score: p.score_confiance || p.score || 85,
+          city: p.city || "Bénin",
+          rank: i + 1
+        })));
+      } catch (err) {
+        console.error("Erreur leaderboard:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchLeaderboard();
   }, []);
-
-  const fetchLeaderboard = async () => {
-    try {
-      const res = await getLeaderboard();
-      setPlayers(res.data.map((p, i) => ({
-        id: p.id,
-        name: p.full_name || p.name,
-        score: p.score_confiance || p.score || 85,
-        city: p.city || "Bénin",
-        rank: i + 1
-      })));
-    } catch (err) {
-      console.error("Erreur leaderboard:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-tontine-darker text-white font-inter p-6 relative overflow-hidden">

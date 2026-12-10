@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { User, Shield, Globe, Briefcase, Save, ArrowLeft, Loader2, TrendingUp, Download, QrCode, Camera, CheckCircle2 } from 'lucide-react';
+import { Shield, Briefcase, Save, ArrowLeft, Loader2, TrendingUp, Download, QrCode, Camera, CheckCircle2 } from 'lucide-react';
 import { updateMe, uploadKyc } from '../services/api';
 
 const Profile = ({ user, onBack, onUpdate }) => {

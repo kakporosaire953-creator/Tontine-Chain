@@ -1,27 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  LogOut, 
-  Wallet, 
-  TrendingUp, 
-  Users, 
-  ShieldCheck, 
-  Plus, 
+import {
+  Wallet,
+  TrendingUp,
+  Users,
+  Plus,
   ChevronRight,
-  Activity,
-  Bell,
   Search,
   Loader2,
   Clock,
   CheckCircle2,
   Trophy,
-  Star
+  CreditCard
 } from 'lucide-react';
 import { getMyBalance, getLeaderboard, initiatePayment, getPendingContributions } from '../services/api';
 import { translations } from '../services/translations';
-import AudioButton from './AudioButton';
 
-const Dashboard = ({ user, groups = [], onLogout, onSelectGroup, onOpenProfile, onNewGroup, onOpenNotifications, onOpenLeaderboard, onJoinGroup, onNavigate }) => {
+const Dashboard = ({ user, groups = [], onSelectGroup, onOpenProfile, onNewGroup, onOpenLeaderboard, onJoinGroup, onNavigate }) => {
   const [activities, setActivities] = useState([]); // Initialize empty activities
   const t = translations[user?.preferred_language || 'fr'] || translations.fr;
   const [balance, setBalance] = useState({ total_paid: 0, total_expected: 0 });
@@ -31,10 +26,15 @@ const Dashboard = ({ user, groups = [], onLogout, onSelectGroup, onOpenProfile, 
   const [inviteCode, setInviteCode] = useState('');
   const [joining, setJoining] = useState(false);
   const [payingId, setPayingId] = useState(null);
-  const [showPaymentProgress, setShowPaymentProgress] = useState(false);
+  // Overlay FedaPay affiché immédiatement si l'URL contient un retour de paiement
+  const [showPaymentProgress, setShowPaymentProgress] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('status') === 'success' || !!params.get('transaction_id');
+  });
 
   const handlePay = async (contributionId) => {
     if (!contributionId) return;
+    setPayingId(contributionId);
     setShowPaymentProgress(true);
     try {
       const res = await initiatePayment(contributionId);
@@ -50,6 +50,7 @@ const Dashboard = ({ user, groups = [], onLogout, onSelectGroup, onOpenProfile, 
       console.error("Erreur paiement:", err);
       alert("Une erreur est survenue lors de la redirection vers FedaPay.");
     } finally {
+      setPayingId(null);
       setShowPaymentProgress(false);
     }
   };
@@ -58,7 +59,6 @@ const Dashboard = ({ user, groups = [], onLogout, onSelectGroup, onOpenProfile, 
     // Vérification du statut (Production)
     const params = new URLSearchParams(window.location.search);
     if (params.get('status') === 'success' || params.get('transaction_id')) {
-      setShowPaymentProgress(true);
       // Délai de traitement recommandé par FedaPay
       setTimeout(() => {
         setShowPaymentProgress(false);
@@ -217,7 +217,7 @@ const Dashboard = ({ user, groups = [], onLogout, onSelectGroup, onOpenProfile, 
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {groups.length > 0 ? groups.slice(0, 4).map((g, i) => (
+              {groups.length > 0 ? groups.slice(0, 4).map((g) => (
                 <motion.div 
                   key={g.id}
                   onClick={() => onSelectGroup(g)}
@@ -334,8 +334,6 @@ const Dashboard = ({ user, groups = [], onLogout, onSelectGroup, onOpenProfile, 
           </div>
 
         </div>
-      </div>
-
       </div>
 
       {/* FOOTER & UTILS */}

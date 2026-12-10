@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
-const AudioButton = ({ audioUrl, label }) => {
+const AudioButton = ({ label }) => {
   const [playing, setPlaying] = useState(false);
 
   const toggleAudio = () => {

@@ -1,34 +1,32 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Send, Search, Users, Check, CheckCheck } from 'lucide-react';
+import { ArrowLeft, Send, Search, Users, CheckCheck } from 'lucide-react';
 
 const Messagerie = ({ onBack, user, groups = [] }) => {
   const [activeChat, setActiveChat] = useState(null);
   const [input, setInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [messages, setMessages] = useState([]);
-  const [loading, setLoading] = useState(false);
   const chatEndRef = useRef(null);
 
   useEffect(() => {
     let interval;
+    const fetchMessages = async () => {
+      if (!activeChat) return;
+      try {
+        const { getMessages } = await import('../services/api');
+        const res = await getMessages(activeChat.id);
+        setMessages(res.data);
+      } catch (err) {
+        console.error("Erreur messages:", err);
+      }
+    };
     if (activeChat) {
       fetchMessages();
       interval = setInterval(fetchMessages, 5000); // Poll every 5s
     }
     return () => clearInterval(interval);
   }, [activeChat]);
-
-  const fetchMessages = async () => {
-    if (!activeChat) return;
-    try {
-      const { getMessages } = await import('../services/api');
-      const res = await getMessages(activeChat.id);
-      setMessages(res.data);
-    } catch (err) {
-      console.error("Erreur messages:", err);
-    }
-  };
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });

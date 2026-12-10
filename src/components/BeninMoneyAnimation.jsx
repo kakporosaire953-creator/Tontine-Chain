@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const BeninMoneyAnimation = () => {
@@ -10,8 +10,13 @@ const BeninMoneyAnimation = () => {
       const id = Math.random().toString(36).substr(2, 9);
       const type = Math.random() > 0.4 ? 'bill' : 'coin';
       const x = Math.random() * 80 + 10; // 10% to 90% width
-      
-      const newItem = { id, type, x };
+      // Valeurs aléatoires figées à la création pour garder le rendu pur
+      const rotateStart = Math.random() * 360;
+      const rotateEnd = rotateStart + Math.random() * 720;
+      const drift = Math.random() * 15 - 7.5;
+      const duration = Math.random() * 2 + 3;
+
+      const newItem = { id, type, x, rotateStart, rotateEnd, drift, duration };
       setMoneyItems(prev => [...prev.slice(-20), newItem]); // Keep last 20 items
     }, 400);
 
@@ -66,19 +71,19 @@ const BeninMoneyAnimation = () => {
                 y: -50, 
                 x: `${item.x}%`, 
                 opacity: 0, 
-                rotate: Math.random() * 360,
+                rotate: item.rotateStart,
                 scale: 0.5 
               }}
               animate={{ 
                 y: 650, 
                 opacity: [0, 1, 1, 0],
-                rotate: Math.random() * 720,
+                rotate: item.rotateEnd,
                 scale: [0.5, 1, 1, 0.8],
-                x: `${item.x + (Math.random() * 15 - 7.5)}%` 
+                x: `${item.x + item.drift}%` 
               }}
               exit={{ opacity: 0 }}
               transition={{ 
-                duration: Math.random() * 2 + 3, 
+                duration: item.duration, 
                 ease: "linear"
               }}
               className="absolute"

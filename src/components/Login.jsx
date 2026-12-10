@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Phone, CheckCircle2, Loader2, Mail, User as UserIcon, UserCheck, Briefcase } from 'lucide-react';
 import logoOfficial from '../assets/logo_official.png';
@@ -96,7 +96,7 @@ const Login = ({ onLoginSuccess }) => {
         npi: npi,
         full_name: `${firstName} ${lastName}`
       });
-      onLoginSuccess(response.data.user || response.data);
+      onLoginSuccess(response.data.user || response.data || tempUser);
     } catch (err) {
       setError(err.response?.data?.message || 'Erreur lors de la mise à jour du profil.');
     } finally {

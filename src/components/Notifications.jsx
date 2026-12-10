@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Bell, ArrowLeft, CheckCircle, AlertCircle, Info, Clock, Loader2 } from 'lucide-react';
-import { getNotificationsList } from '../services/api';
+import { Bell, ArrowLeft, CheckCircle, AlertCircle, Info, Clock } from 'lucide-react';
 import AudioButton from './AudioButton';
 
 const Notifications = ({ notifications, onBack }) => {
