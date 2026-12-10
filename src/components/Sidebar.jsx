@@ -1,5 +1,4 @@
-import React from 'react';
-import { LayoutDashboard, FolderOpen, PlusCircle, UserPlus, CreditCard, MessageCircle, Bot, User, Settings, LogOut, Sun, Moon, ShieldCheck, X } from 'lucide-react';
+import { LayoutDashboard, FolderOpen, PlusCircle, UserPlus, Bell, MessageCircle, Bot, User, LogOut, Sun, Moon, X } from 'lucide-react';
 import logoOfficial from '../assets/logo_official.png';
 
 const Sidebar = ({ currentView, onNavigate, onLogout, theme, toggleTheme, mobileOpen, onCloseMobile, unreadNotifications, unreadMessages }) => {

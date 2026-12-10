@@ -1,18 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, Zap, Bot, Globe, Smartphone, MessageSquare, Mail,
-  Link, Share2, Rss, Users, CheckCircle, ArrowRight, 
-  Moon, Sun, AlertTriangle, BookOpen, UserCheck, Eye, 
-  Lock, RefreshCw, Bell, CreditCard, Brain, ChevronDown,
-  Star, TrendingUp, Shield, Activity, MousePointer2,
+  Link, Share2, Rss, Users, ArrowRight, 
+  Moon, Sun, AlertTriangle, UserCheck, Eye, 
+  Lock, Bell, CreditCard, Brain, ChevronDown,
+  Star, TrendingUp, Shield,
   Menu, X, Play, Github
 } from 'lucide-react';
 import BeninMoneyAnimation from './BeninMoneyAnimation';
 import logoOfficial from '../assets/logo_official.png';
 
 const LandingPage = ({ onNavigateLogin, theme, toggleTheme }) => {
-  const [email, setEmail] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('tontine');
   const [openFaq, setOpenFaq] = useState(null);

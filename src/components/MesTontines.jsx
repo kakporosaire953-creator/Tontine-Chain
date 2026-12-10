@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Users, TrendingUp, ShieldCheck, Clock, ChevronRight, Plus } from 'lucide-react';
+import { ArrowLeft, Users, TrendingUp, ShieldCheck, ChevronRight, Plus } from 'lucide-react';
 
 const MesTontines = ({ groups, onSelectGroup, onNewGroup, onBack }) => {
   const getProgressColor = (pct) => {

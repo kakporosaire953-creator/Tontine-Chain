@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Send, Sparkles, TrendingUp, CalendarClock, HelpCircle, ArrowLeft, Volume2, Loader2 } from 'lucide-react';
+import { Bot, Send, Sparkles, TrendingUp, CalendarClock, HelpCircle, ArrowLeft, Loader2 } from 'lucide-react';
 import AudioButton from './AudioButton';
 
 const AssistantYAO = ({ onBack, user }) => {

@@ -33,5 +33,7 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
+    // Autorise les hôtes de prévisualisation derrière proxy (*.e2b.app)
+    allowedHosts: ['.e2b.app'],
   },
 });

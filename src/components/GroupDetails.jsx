@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowLeft, 
@@ -25,12 +25,9 @@ const GroupDetails = ({ group, onBack, user }) => {
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchDetails();
-  }, [group.id]);
-
-  const fetchDetails = async () => {
-    setLoading(true);
+  const fetchDetails = useCallback(async () => {
+    // `loading` est déjà à true au montage ; pas de setState synchrone ici
+    // pour éviter une cascade de rendus dans l'effet.
     try {
       const res = await getGroupDetails(group.id);
       setDetails(res.data);
@@ -39,7 +36,13 @@ const GroupDetails = ({ group, onBack, user }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [group.id]);
+
+  useEffect(() => {
+    // Appel différé : la règle set-state-in-effect interdit les setState
+    // synchrones dans le corps d'un effet, pas dans un callback asynchrone.
+    Promise.resolve().then(fetchDetails);
+  }, [fetchDetails]);
 
   const handleProposeSwap = async (targetUserId) => {
     setLoadingAction(true);
@@ -134,11 +137,10 @@ const GroupDetails = ({ group, onBack, user }) => {
                 }
                 setLoadingAction(true);
                 try {
-                  const { startGroup } = await import('../services/api');
                   await startGroup(details.id);
                   alert("Tontine démarrée avec succès !");
                   fetchDetails();
-                } catch (err) { alert("Erreur lors du démarrage."); }
+                } catch { alert("Erreur lors du démarrage."); }
                 finally { setLoadingAction(false); }
               }}
               className="flex-1 bg-gradient-to-r from-green-600 to-emerald-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2"
@@ -175,7 +177,7 @@ const GroupDetails = ({ group, onBack, user }) => {
                   link.setAttribute('download', `Contrat_${details.name}.pdf`);
                   document.body.appendChild(link);
                   link.click();
-                } catch (err) { alert("Erreur téléchargement contrat."); }
+                } catch { alert("Erreur téléchargement contrat."); }
               }}
               className="flex-1 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all"
             >

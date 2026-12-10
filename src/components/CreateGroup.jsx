@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Wallet, Calendar, Shield, ArrowLeft, Loader2, Plus } from 'lucide-react';
 import { createGroup } from '../services/api';

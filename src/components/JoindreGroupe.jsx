@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Search, UserPlus, ShieldCheck, Users, Clock, ChevronRight, Check, Loader2 } from 'lucide-react';
+import { ArrowLeft, Search, UserPlus, Users, ChevronRight, Check, Loader2 } from 'lucide-react';
 import { getGroups, joinGroup } from '../services/api';
 
 const JoindreGroupe = ({ onBack, onJoin }) => {
@@ -10,27 +10,22 @@ const JoindreGroupe = ({ onBack, onJoin }) => {
   const [joining, setJoining] = useState(null);
   const [joined, setJoined] = useState([]);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState('discover'); 
-  const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState('discover');
 
   useEffect(() => {
+    const fetchGroups = async () => {
+      try {
+        const res = await getGroups();
+        // Filtrer pour ne montrer que les groupes "ouverts" (par exemple ceux avec de la place)
+        setAvailableGroups(res.data.filter(g => (g.members_count || 0) < (g.max_members || 10)));
+      } catch (err) {
+        console.error("Erreur chargement groupes:", err);
+      }
+    };
     if (tab === 'discover') {
       fetchGroups();
     }
   }, [tab]);
-
-  const fetchGroups = async () => {
-    setLoading(true);
-    try {
-      const res = await getGroups();
-      // Filtrer pour ne montrer que les groupes "ouverts" (par exemple ceux avec de la place)
-      setAvailableGroups(res.data.filter(g => (g.members_count || 0) < (g.max_members || 10)));
-    } catch (err) {
-      console.error("Erreur chargement groupes:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const filteredGroups = availableGroups.filter(g =>
     g.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -168,14 +163,14 @@ const JoindreGroupe = ({ onBack, onJoin }) => {
                       </div>
                       <button
                         onClick={() => handleJoinById(group)}
-                        disabled={!isOpen || isJoined || isJoining}
+                        disabled={!isOpen || isJoined || joining === group.id}
                         style={{
                           flexShrink: 0, padding: '9px 18px', borderRadius: 10, fontWeight: 600, fontSize: 13, cursor: (!isOpen || isJoined) ? 'not-allowed' : 'pointer',
                           background: isJoined ? 'rgba(16,185,129,0.12)' : !isOpen ? 'var(--bg-card-hover)' : 'linear-gradient(135deg, #f39c12, #f1c40f)',
                           color: isJoined ? '#10b981' : !isOpen ? 'var(--text-muted)' : '#0b1120',
                           border: 'none', display: 'flex', alignItems: 'center', gap: 6, opacity: (!isOpen && !isJoined) ? 0.6 : 1
                         }}>
-                        {isJoining ? <Loader2 size={14} className="animate-spin" /> : isJoined ? <><Check size={14} /> Rejoint</> : 'Rejoindre'}
+                        {joining === group.id ? <Loader2 size={14} className="animate-spin" /> : isJoined ? <><Check size={14} /> Rejoint</> : 'Rejoindre'}
                       </button>
                     </motion.div>
                   );
